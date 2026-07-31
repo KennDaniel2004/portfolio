@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kenn Daniel De Los Santos — BSIT Developer</title>
+<meta name="description" content="Portfolio of Kenn Daniel De Los Santos, a BSIT graduate from ISUFST specializing in web, mobile, and desktop application development." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<nav id="navbar" class="navbar">
+  <div class="navbar-inner" id="navbarInner">
+    <a href="#hero" class="logo" id="logoLink">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" fill="currentColor"/></svg>
+      </span>
+      <span class="logo-text">KennPortfolio</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link" data-target="#about">About</button>
+      <button class="nav-link" data-target="#skills">Skills</button>
+      <button class="nav-link" data-target="#projects">Projects</button>
+      <button class="nav-link" data-target="#experience">Experience</button>
+      <button class="nav-link" data-target="#contact">Contact</button>
+    </div>
+
+    <button class="hire-btn" data-target="#contact">Hire Me</button>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <svg id="iconMenu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="iconClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-link" data-target="#about">About</button>
+    <button class="mobile-link" data-target="#skills">Skills</button>
+    <button class="mobile-link" data-target="#projects">Projects</button>
+    <button class="mobile-link" data-target="#experience">Experience</button>
+    <button class="mobile-link" data-target="#contact">Contact</button>
+    <button class="mobile-hire-btn" data-target="#contact">Hire Me</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="shimmer"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        <span class="label-text">Available for hire · Iloilo, PH</span>
+      </div>
+
+       <div class="hero-title-block">
+         <p class="label-text muted">Hello, I am</p>
+          <h1 class="hero-name">Kenn</h1>
+          <p class="hero-role hero-role-accent">Junior Developer</p>
+        </div>
+
+      <p class="hero-desc">
+        Fresh graduate from ISUFST with hands-on experience building mobile, web, and desktop apps.
+        Built real-world systems for EMB DENR Region 6. Ready to contribute to your team.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn-primary" data-target="#projects">
+          View My Work
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn-outline" data-target="#contact">Contact Me</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <p class="stat-value">4</p>
+          <p class="stat-label">Projects Built</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">2</p>
+          <p class="stat-label">Platforms</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">6mo+</p>
+          <p class="stat-label">OJT at DENR</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="photo-stage">
+        <div class="ring"></div>
+        <div class="photo-card">
+          <div class="photo-glow"></div>
+          <div class="photo-frame">
+            <img class="photo-inner" src="Images/kenn.png" alt="Kenn Daniel De Los Santos">
+          </div>
+          <div class="float-card role-card">
+            <p class="float-label">Role</p>
+            <p class="float-value">Junior Developer</p>
+          </div>
+          <div class="float-card degree-card">
+            <div class="degree-inner">
+              <div class="degree-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+              </div>
+              <div>
+                <p class="float-label">Degree</p>
+                <p class="float-value">BSIT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <p class="label-text muted">Scroll</p>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal about-text">
+        <p class="label-text primary-text">About Me</p>
+        <h2 class="section-title">Who I Am</h2>
+        <p class="body-text">
+          I am a 22-year-old Bachelor of Science in Information Technology graduate from
+          <span class="strong">Iloilo State University of Fisheries Science and Technology (ISUFST)</span>.
+          I have a genuine passion for building software that solves real problems.
+        </p>
+        <p class="body-text muted-text">
+          During my OJT at <span class="strong">EMB DENR Region 6</span>, I had the opportunity
+          to design and develop a full-stack <span class="strong primary-text">Fields Monitoring System</span>
+          — both as a mobile and web application — used by the agency to track new building branches and
+          generate formatted reports. That experience taught me how to ship production-grade software under
+          real deadlines.
+        </p>
+        <p class="body-text muted-text">
+          I am actively seeking my first full-time role in IT or software development where I can
+          grow my skills, contribute to a team, and continue building things that matter.
+        </p>
+        <button class="text-link" data-target="#contact">
+          Let's work together
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="reveal about-cards">
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <p>Barotac Viejo, Iloilo, PH</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <p>kenndanield@gmail.com</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2z"/></svg>
+            </div>
+            <p>09668119788</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <p>Born January 7, 2004 · Age 22</p>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <p class="label-text primary-text">Currently</p>
+          <p class="status-title">Open to full-time opportunities in web, mobile, or desktop development.</p>
+          <p class="status-sub">Willing to relocate or work remotely across the Philippines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="reveal section-header center">
+      <p class="label-text primary-text">What I Know</p>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <p class="section-sub">A toolkit built through academic study, personal projects, and real-world OJT deployment.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="reveal skill-card" style="transition-delay:0ms">
+        <div class="skill-card-head">
+          <div class="skill-icon teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          </div>
+          <h3>Programming Languages</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Java</span><span class="pill">Python</span><span class="pill">PHP</span>
+          <span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span>
+        </div>
+      </div>
+
+      <div class="reveal skill-card" style="transition-delay:80ms">
+        <div class="skill-card-head">
+          <div class="skill-icon orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Frameworks &amp; Tools</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Electron.js</span><span class="pill">Figma</span><span class="pill">UI/UX Design</span>
+          <span class="pill">Mobile Dev</span><span class="pill">Web Dev</span><span class="pill">Desktop Dev</span>
+        </div>
+      </div>
+
+      <div class="reveal skill-card" style="transition-delay:160ms">
+        <div class="skill-card-head">
+          <div class="skill-icon mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Networking &amp; IT</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill">WiFi Troubleshooting</span><span class="pill">LAN Setup</span>
+          <span class="pill">Network Configuration</span><span class="pill">Hardware Setup</span><span class="pill">Computer Setup</span>
+        </div>
+      </div>
+
+      <div class="reveal skill-card" style="transition-delay:240ms">
+        <div class="skill-card-head">
+          <div class="skill-icon purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Soft Skills</h3>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Problem Solving</span><span class="pill">Team Collaboration</span>
+          <span class="pill">Fast Learner</span><span class="pill">Detail-Oriented</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal skills-footer">
+      <div class="skills-footer-left">
+        <div class="skills-footer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <p>Always learning — currently exploring React Native and Next.js</p>
+      </div>
+      <div class="skills-footer-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+        Growing every day
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="projects-section">
+  <div class="container">
+    <div class="reveal projects-header">
+      <div>
+        <p class="label-text primary-text">My Work</p>
+        <h2 class="section-title">Projects I've Built</h2>
+      </div>
+      <p class="projects-sub">4 real applications deployed for a university and a government agency.</p>
+    </div>
+
+    <div class="reveal bento-grid">
+      <article class="project-card card-tall">
+        <div class="project-img">
+          <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1dd1671bb-1766771639582.png" alt="University campus building with modern architecture" />
+          <span class="project-badge">Capstone</span>
+        </div>
+        <div class="project-body">
+          <div class="project-body-head">
+            <div>
+              <p class="project-subtitle">Mobile Application</p>
+              <h3 class="project-title">Facilitrack</h3>
+            </div>
+            <span class="tag tag-teal">Capstone Project</span>
+          </div>
+          <p class="project-desc">Facility Management and Scheduling System for ISUFST. Enables booking, scheduling, and managing university facilities through a mobile interface.</p>
+          <div class="pill-row small">
+            <span class="pill">Java</span><span class="pill">Mobile Dev</span><span class="pill">Firebase</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img short">
+          <img src="https://images.unsplash.com/photo-1681422480634-62baf0c7336e?w=800&q=80" alt="Desktop computer setup with clean workspace" />
+        </div>
+        <div class="project-body">
+          <div class="project-body-head">
+            <div>
+              <p class="project-subtitle">Desktop Application</p>
+              <h3 class="project-title">Facilitrack</h3>
+            </div>
+            <span class="tag tag-orange">Capstone Project</span>
+          </div>
+          <p class="project-desc">Desktop version of the Facility Management System. Offers an admin dashboard for managing all ISUFST facilities and scheduling data.</p>
+          <div class="pill-row small">
+            <span class="pill">Electron.js</span><span class="pill">JavaScript</span><span class="pill">CSS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img short">
+          <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1f26fb66b-1772378524499.png" alt="Data dashboard on tablet screen with charts and analytics" />
+        </div>
+        <div class="project-body">
+          <div class="project-body-head">
+            <div>
+              <p class="project-subtitle">Mobile Application</p>
+              <h3 class="project-title">Fields Monitoring System</h3>
+            </div>
+            <span class="tag tag-mint">OJT Project</span>
+          </div>
+          <p class="project-meta">EMB DENR Region 6</p>
+          <p class="project-desc">Mobile app for monitoring new building branches of a company in Region 6. Stores field data to a database in real time.</p>
+          <div class="pill-row small">
+            <span class="pill">Java</span><span class="pill">PHP</span><span class="pill">MySQL</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card card-wide">
+        <div class="project-img wide">
+          <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1f2148494-1772528319249.png" alt="Web analytics dashboard on laptop in bright office" />
+          <span class="project-badge">Government</span>
+        </div>
+        <div class="project-body">
+          <div class="project-body-head">
+            <div>
+              <p class="project-subtitle">Web Application</p>
+              <h3 class="project-title">Fields Monitoring System</h3>
+            </div>
+            <span class="tag tag-mint">OJT Project</span>
+          </div>
+          <p class="project-meta">EMB DENR Region 6</p>
+          <p class="project-desc">Full-stack web system for EMB DENR Region 6. Monitors new building branches, generates exact-format government reports, and persists all data in a structured database.</p>
+          <div class="pill-row small">
+            <span class="pill">PHP</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">MySQL</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="experience-section">
+  <div class="container">
+    <div class="reveal section-header center">
+      <p class="label-text primary-text">Background</p>
+      <h2 class="section-title">Experience &amp; Education</h2>
+    </div>
+
+    <div class="experience-grid">
+      <div class="reveal exp-main">
+        <div class="exp-head">
+          <div class="exp-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <p class="label-text muted">OJT Experience</p>
+            <h3 class="exp-title">IT Assistant &amp; Programmer</h3>
+            <p class="exp-company">EMB DENR Region 6</p>
+            <p class="exp-meta">Iloilo City, Philippines · 2024</p>
+          </div>
+        </div>
+
+        <ul class="exp-list">
+          <li>Performed network configuration and computer hardware setup for the agency office</li>
+          <li>Developed Fields Monitoring System — a mobile and web application for tracking new building branches across Region 6</li>
+          <li>System generates exact-format government reports and stores all field data in a structured database</li>
+          <li>Worked directly with agency staff to gather requirements and iterate on the application</li>
+        </ul>
+
+        <div class="pill-row">
+          <span class="pill">PHP</span><span class="pill">Java</span><span class="pill">MySQL</span>
+          <span class="pill">Network Setup</span><span class="pill">Mobile Dev</span><span class="pill">Web Dev</span>
+        </div>
+      </div>
+
+      <div class="reveal exp-side">
+        <div class="edu-card">
+          <div class="exp-head">
+            <div class="exp-icon secondary">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+            </div>
+            <div>
+              <p class="label-text muted">Education</p>
+              <h3 class="edu-title">BS Information Technology</h3>
+              <p class="exp-company">ISUFST</p>
+              <p class="edu-full">Iloilo State University of Fisheries Science and Technology</p>
+              <span class="grad-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l2.6 5.6L21 8.3l-4.5 4.2 1.2 6.1L12 15.9l-5.7 2.7 1.2-6.1L3 8.3l6.4-.7z"/></svg>
+                Graduated
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 5.6L21 8.3l-4.5 4.2 1.2 6.1L12 15.9l-5.7 2.7 1.2-6.1L3 8.3l6.4-.7z"/></svg>
+            <p class="label-text muted">Certificates</p>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h13v-5H3v5zM16 12h3l2 3v2h-5v-5zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div>
+              <p class="cert-title">NCII — Driving</p>
+              <p class="cert-issuer">TESDA Philippines</p>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <p class="cert-title">OJT Certificate</p>
+              <p class="cert-issuer">EMB DENR Region 6</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="reveal section-header center">
+      <p class="label-text primary-text">Get In Touch</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-sub">I am actively looking for opportunities. If you have a role that might be a good fit, or just want to say hello — my inbox is open.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal contact-left">
+        <div class="availability-card">
+          <div class="avail-head">
+            <span class="pulse-dot white"></span>
+            <p class="label-text">Status</p>
+          </div>
+          <h3>Available for Work</h3>
+          <p>Open to full-time positions, freelance projects, and internship-to-hire arrangements anywhere in the Philippines or remote.</p>
+        </div>
+
+        <div class="contact-items">
+          <a href="mailto:kenndanield@gmail.com" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Email</p>
+              <p class="contact-item-value">kenndanield@gmail.com</p>
+            </div>
+          </a>
+          <a href="tel:+639668119788" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2z"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Phone</p>
+              <p class="contact-item-value">09668119788</p>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Location</p>
+              <p class="contact-item-value">Poblacion, Barotac Viejo, Iloilo, PH</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal contact-right">
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Maria Santos" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Job Opportunity — Junior Developer" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Hi Kenn, I came across your portfolio and would love to discuss..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              Send Message
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <p class="form-note">I typically respond within 24 hours.</p>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. I will get back to you as soon as possible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" fill="currentColor"/></svg>
+      </span>
+      <span>Kenn Daniel De Los Santos</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <span class="dot">·</span>
+      <a href="mailto:kenndanield@gmail.com">Privacy</a>
+    </div>
+
+    <div class="footer-right">
+      <a href="mailto:kenndanield@gmail.com" class="footer-mail" aria-label="Email Kenn Daniel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+      </a>
+      <span class="copyright">© 2026 KennPortfolio</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
