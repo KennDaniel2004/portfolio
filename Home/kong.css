@@ -1,0 +1,143 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+/* Main Animation Area - Gradient Background */
+.animation-area {
+  background: linear-gradient(to left, #a18cd1, #fbc2eb);
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+/* Box Area - Contains all the animated boxes */
+.box-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.box-area li {
+  position: absolute;
+  display: block;
+  list-style: none;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  bottom: -150px; /* Start off-screen at the bottom */
+  animation: animateBox 25s linear infinite;
+  border: 2px solid rgba(255, 255, 255, 0.3); /* Creates the "frame" look */
+}
+
+/* Positioning and durations for each box to create a varied, natural effect */
+.box-area li:nth-child(1) {
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  animation-duration: 18s;
+  animation-delay: 0s;
+}
+.box-area li:nth-child(2) {
+  left: 20%;
+  width: 50px;
+  height: 50px;
+  animation-duration: 22s;
+  animation-delay: 2s;
+}
+.box-area li:nth-child(3) {
+  left: 35%;
+  width: 100px;
+  height: 100px;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+.box-area li:nth-child(4) {
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  animation-duration: 20s;
+  animation-delay: 1s;
+}
+.box-area li:nth-child(5) {
+  left: 65%;
+  width: 90px;
+  height: 90px;
+  animation-duration: 24s;
+  animation-delay: 3s;
+}
+.box-area li:nth-child(6) {
+  left: 80%;
+  width: 60px;
+  height: 60px;
+  animation-duration: 19s;
+  animation-delay: 5s;
+}
+
+/* The Keyframe Animation for the Boxes */
+@keyframes animateBox {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) rotate(720deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Styling for the text content overlay */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-align: center;
+  z-index: 10;
+  text-shadow: 0 0 20px rgba(0,0,0,0.5);
+  pointer-events: none; /* Allows clicking through if needed */
+}
+
+.banner-text h2 {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.banner-text p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .banner-text h2 {
+    font-size: 2.5rem;
+  }
+  .banner-text p {
+    font-size: 1rem;
+  }
+  .box-area li {
+    width: 30px;
+    height: 30px;
+  }
+  .box-area li:nth-child(1) { width: 40px; height: 40px; }
+  .box-area li:nth-child(3) { width: 50px; height: 50px; }
+}

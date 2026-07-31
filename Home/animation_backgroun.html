@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Circles - Float + Avoid</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: auto;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* ===== ANIMATION BACKGROUND ===== */
+        .animation-area {
+            background: linear-gradient(135deg, #0c0c1d, #1a1a3e, #2d1b69, #0c0c1d);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== CIRCLE CONTAINER ===== */
+        .circle-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* ===== EACH CIRCLE ===== */
+        .circle-area li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            bottom: -200px;
+            animation: floatCircle linear infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            will-change: transform;
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background 0.3s ease;
+        }
+
+        /* ===== FLOATING ANIMATION ===== */
+        @keyframes floatCircle {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            8% {
+                opacity: 1;
+            }
+            92% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1200px) rotate(720deg) scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 30+ CIRCLES WITH DIFFERENT SIZES, POSITIONS & SPEEDS ===== */
+
+        /* Row 1 - Small circles */
+        .circle-area li:nth-child(1) {
+            left: 2%;
+            width: 30px;
+            height: 30px;
+            animation-duration: 14s;
+            animation-delay: 0s;
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+        .circle-area li:nth-child(2) {
+            left: 7%;
+            width: 45px;
+            height: 45px;
+            animation-duration: 18s;
+            animation-delay: 1.5s;
+            border-color: rgba(78, 205, 196, 0.3);
+        }
+        .circle-area li:nth-child(3) {
+            left: 12%;
+            width: 25px;
+            height: 25px;
+            animation-duration: 12s;
+            animation-delay: 3s;
+            border-color: rgba(255, 217, 61, 0.3);
+        }
+        .circle-area li:nth-child(4) {
+            left: 17%;
+            width: 55px;
+            height: 55px;
+            animation-duration: 20s;
+            animation-delay: 0.5s;
+            border-color: rgba(69, 183, 209, 0.3);
+        }
+        .circle-area li:nth-child(5) {
+            left: 22%;
+            width: 35px;
+            height: 35px;
+            animation-duration: 16s;
+            animation-delay: 4s;
+            border-color: rgba(255, 107, 107, 0.25);
+        }
+
+        /* Row 2 - Medium circles */
+        .circle-area li:nth-child(6) {
+            left: 27%;
+            width: 65px;
+            height: 65px;
+            animation-duration: 22s;
+            animation-delay: 1s;
+            border-color: rgba(78, 205, 196, 0.25);
+        }
+        .circle-area li:nth-child(7) {
+            left: 33%;
+            width: 40px;
+            height: 40px;
+            animation-duration: 15s;
+            animation-delay: 5s;
+            border-color: rgba(255, 217, 61, 0.3);
+        }
+        .circle-area li:nth-child(8) {
+            left: 38%;
+            width: 50px;
+            height: 50px;
+            animation-duration: 19s;
+            animation-delay: 2s;
+            border-color: rgba(69, 183, 209, 0.3);
+        }
+        .circle-area li:nth-child(9) {
+            left: 43%;
+            width: 75px;
+            height: 75px;
+            animation-duration: 24s;
+            animation-delay: 0.8s;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+        .circle-area li:nth-child(10) {
+            left: 48%;
+            width: 30px;
+            height: 30px;
+            animation-duration: 13s;
+            animation-delay: 6s;
+            border-color: rgba(78, 205, 196, 0.35);
+        }
+
+        /* Row 3 - Large circles */
+        .circle-area li:nth-child(11) {
+            left: 53%;
+            width: 85px;
+            height: 85px;
+            animation-duration: 21s;
+            animation-delay: 1.2s;
+            border-color: rgba(255, 217, 61, 0.2);
+        }
+        .circle-area li:nth-child(12) {
+            left: 58%;
+            width: 45px;
+            height: 45px;
+            animation-duration: 17s;
+            animation-delay: 7s;
+            border-color: rgba(69, 183, 209, 0.3);
+        }
+        .circle-area li:nth-child(13) {
+            left: 63%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 23s;
+            animation-delay: 2.5s;
+            border-color: rgba(255, 107, 107, 0.25);
+        }
+        .circle-area li:nth-child(14) {
+            left: 68%;
+            width: 35px;
+            height: 35px;
+            animation-duration: 14s;
+            animation-delay: 8s;
+            border-color: rgba(78, 205, 196, 0.3);
+        }
+        .circle-area li:nth-child(15) {
+            left: 73%;
+            width: 70px;
+            height: 70px;
+            animation-duration: 20s;
+            animation-delay: 1.8s;
+            border-color: rgba(255, 217, 61, 0.25);
+        }
+
+        /* Row 4 - More variety */
+        .circle-area li:nth-child(16) {
+            left: 78%;
+            width: 28px;
+            height: 28px;
+            animation-duration: 11s;
+            animation-delay: 9s;
+            border-color: rgba(69, 183, 209, 0.35);
+        }
+        .circle-area li:nth-child(17) {
+            left: 83%;
+            width: 50px;
+            height: 50px;
+            animation-duration: 18s;
+            animation-delay: 3.5s;
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+        .circle-area li:nth-child(18) {
+            left: 88%;
+            width: 40px;
+            height: 40px;
+            animation-duration: 16s;
+            animation-delay: 10s;
+            border-color: rgba(78, 205, 196, 0.25);
+        }
+        .circle-area li:nth-child(19) {
+            left: 93%;
+            width: 55px;
+            height: 55px;
+            animation-duration: 22s;
+            animation-delay: 4.2s;
+            border-color: rgba(255, 217, 61, 0.2);
+        }
+        .circle-area li:nth-child(20) {
+            left: 98%;
+            width: 32px;
+            height: 32px;
+            animation-duration: 13s;
+            animation-delay: 11s;
+            border-color: rgba(69, 183, 209, 0.3);
+        }
+
+        /* Row 5 - Extra circles for density */
+        .circle-area li:nth-child(21) {
+            left: 4%;
+            width: 48px;
+            height: 48px;
+            animation-duration: 19s;
+            animation-delay: 2.2s;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+        .circle-area li:nth-child(22) {
+            left: 15%;
+            width: 38px;
+            height: 38px;
+            animation-duration: 15s;
+            animation-delay: 12s;
+            border-color: rgba(78, 205, 196, 0.3);
+        }
+        .circle-area li:nth-child(23) {
+            left: 25%;
+            width: 72px;
+            height: 72px;
+            animation-duration: 25s;
+            animation-delay: 0.3s;
+            border-color: rgba(255, 217, 61, 0.15);
+        }
+        .circle-area li:nth-child(24) {
+            left: 35%;
+            width: 30px;
+            height: 30px;
+            animation-duration: 12s;
+            animation-delay: 13s;
+            border-color: rgba(69, 183, 209, 0.4);
+        }
+        .circle-area li:nth-child(25) {
+            left: 45%;
+            width: 62px;
+            height: 62px;
+            animation-duration: 21s;
+            animation-delay: 5.5s;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+        .circle-area li:nth-child(26) {
+            left: 55%;
+            width: 35px;
+            height: 35px;
+            animation-duration: 14s;
+            animation-delay: 14s;
+            border-color: rgba(78, 205, 196, 0.3);
+        }
+        .circle-area li:nth-child(27) {
+            left: 65%;
+            width: 55px;
+            height: 55px;
+            animation-duration: 20s;
+            animation-delay: 6.5s;
+            border-color: rgba(255, 217, 61, 0.25);
+        }
+        .circle-area li:nth-child(28) {
+            left: 75%;
+            width: 42px;
+            height: 42px;
+            animation-duration: 17s;
+            animation-delay: 15s;
+            border-color: rgba(69, 183, 209, 0.3);
+        }
+        .circle-area li:nth-child(29) {
+            left: 85%;
+            width: 68px;
+            height: 68px;
+            animation-duration: 23s;
+            animation-delay: 7.8s;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+        .circle-area li:nth-child(30) {
+            left: 95%;
+            width: 38px;
+            height: 38px;
+            animation-duration: 16s;
+            animation-delay: 16s;
+            border-color: rgba(78, 205, 196, 0.35);
+        }
+
+        /* Circle glow when pushed by cursor */
+        .circle-area li.pushed {
+            border-color: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5),
+                        0 0 100px rgba(255, 255, 255, 0.2) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            z-index: 5;
+            animation-play-state: paused !important;
+        }
+
+        /* ===== CURSOR INDICATOR ===== */
+        .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .cursor-ring {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s, border-color 0.3s;
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.2; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+        }
+
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9997;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.8s ease;
+        }
+
+        .cursor-dot.hover {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.8), rgba(255, 107, 107, 0.1));
+            border-color: rgba(255, 107, 107, 0.8);
+            box-shadow: 0 0 50px rgba(255, 107, 107, 0.5);
+        }
+
+        .cursor-ring.hover {
+            width: 80px;
+            height: 80px;
+            border-color: rgba(255, 107, 107, 0.5);
+            animation: pulseRingHover 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseRingHover {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+        }
+
+        /* ===== CONTENT OVERLAY ===== */
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            z-index: 10;
+            text-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 80px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .banner-text h2 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradient 5s ease infinite;
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .banner-text p {
+            font-size: 1.6rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .banner-text .badge {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            -webkit-text-fill-color: #fff;
+            transition: all 0.3s;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .banner-text .badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .banner-text h2 { font-size: 2.5rem; }
+            .banner-text p { font-size: 1rem; }
+            .banner-text .badge { padding: 8px 20px; font-size: 0.8rem; }
+            .circle-area li { width: 20px !important; height: 20px !important; }
+            .cursor-dot, .cursor-ring, .cursor-trail { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .banner-text h2 { font-size: 1.8rem; }
+            .circle-area li { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animation-area">
+        <!-- 30+ Circles -->
+        <ul class="circle-area" id="circleArea">
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+        </ul>
+
+        <!-- Content -->
+        <div class="banner-text">
+            <h2>⭕ Interactive Circles</h2>
+            <p>Float + Avoid cursor! 🏃</p>
+            <div class="badge">🚀 Hover Me!</div>
+        </div>
+    </div>
+
+    <!-- ===== CURSOR ELEMENTS ===== -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <script>
+        // ===== CURSOR MOVEMENT =====
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorRing = document.getElementById('cursorRing');
+        const badge = document.querySelector('.badge');
+        const circles = document.querySelectorAll('.circle-area li');
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let ringX = 0;
+        let ringY = 0;
+
+        // Store original animation state for each circle
+        const circleStates = [];
+        circles.forEach((circle, index) => {
+            const computedStyle = window.getComputedStyle(circle);
+            circleStates.push({
+                element: circle,
+                originalTransform: '',
+                isPushed: false,
+                pushX: 0,
+                pushY: 0,
+                // Store original animation values
+                duration: parseFloat(computedStyle.animationDuration) || 15,
+                delay: parseFloat(computedStyle.animationDelay) || 0
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+
+            // Check circle interactions
+            checkCircleInteraction(mouseX, mouseY);
+        });
+
+        // Smooth ring follow
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Hover effects on badge
+        badge.addEventListener('mouseenter', () => {
+            cursorDot.classList.add('hover');
+            cursorRing.classList.add('hover');
+        });
+
+        badge.addEventListener('mouseleave', () => {
+            cursorDot.classList.remove('hover');
+            cursorRing.classList.remove('hover');
+        });
+
+        function checkCircleInteraction(cursorX, cursorY) {
+            const interactionRadius = 130;
+
+            circles.forEach((circle, index) => {
+                // Get circle position
+                const rect = circle.getBoundingClientRect();
+                const circleX = rect.left + rect.width / 2;
+                const circleY = rect.top + rect.height / 2;
+                
+                // Calculate distance between cursor and circle
+                const dx = circleX - cursorX;
+                const dy = circleY - cursorY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // If cursor is within interaction radius
+                if (distance < interactionRadius) {
+                    // Calculate push direction (away from cursor)
+                    const strength = 1 - (distance / interactionRadius);
+                    const pushDistance = 120 * strength;
+                    const angle = Math.atan2(dy, dx);
+                    const pushX = Math.cos(angle) * pushDistance;
+                    const pushY = Math.sin(angle) * pushDistance;
+                    
+                    // PAUSE THE CSS ANIMATION and apply push
+                    circle.style.animationPlayState = 'paused';
+                    
+                    // Apply push using translate (on top of existing transform)
+                    // Get current transform and add the push
+                    const scale = 1 + strength * 0.3;
+                    circle.style.transform = `translate(${pushX}px, ${pushY}px) scale(${scale})`;
+                    circle.style.borderColor = 'rgba(255, 255, 255, 0.9)';
+                    circle.style.boxShadow = '0 0 50px rgba(255, 255, 255, 0.5), 0 0 100px rgba(255, 255, 255, 0.2)';
+                    circle.style.background = 'rgba(255, 255, 255, 0.25)';
+                    circle.style.zIndex = '5';
+                    
+                    // Add pushed class
+                    circle.classList.add('pushed');
+                    
+                    // Store state
+                    circleStates[index].isPushed = true;
+                    circleStates[index].pushX = pushX;
+                    circleStates[index].pushY = pushY;
+                    
+                } else {
+                    // RESUME CSS ANIMATION and remove push
+                    if (circleStates[index].isPushed) {
+                        circle.style.animationPlayState = 'running';
+                        circle.style.transform = '';
+                        circle.style.borderColor = '';
+                        circle.style.boxShadow = '';
+                        circle.style.background = '';
+                        circle.style.zIndex = '';
+                        
+                        // Remove pushed class
+                        circle.classList.remove('pushed');
+                        
+                        circleStates[index].isPushed = false;
+                    }
+               
+                }
+            });
+        }
+
+        // ===== TRAIL PARTICLES =====
+        const trailContainer = document.createElement('div');
+        trailContainer.style.position = 'fixed';
+        trailContainer.style.top = '0';
+        trailContainer.style.left = '0';
+        trailContainer.style.width = '100%';
+        trailContainer.style.height = '100%';
+        trailContainer.style.pointerEvents = 'none';
+        trailContainer.style.zIndex = '9997';
+        document.body.appendChild(trailContainer);
+
+        const trailParticles = [];
+        const numParticles = 12;
+
+        for (let i = 0; i < numParticles; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'cursor-trail';
+            particle.style.position = 'fixed';
+            particle.style.width = (4 + Math.random() * 6) + 'px';
+            particle.style.height = (4 + Math.random() * 6) + 'px';
+            particle.style.opacity = '0';
+            particle.style.background = `radial-gradient(circle, rgba(255, 255, 255, ${0.3 + Math.random() * 0.5}), transparent)`;
+            trailContainer.appendChild(particle);
+            
+            trailParticles.push({
+                el: particle,
+                x: mouseX,
+                y: mouseY,
+                delay: i * 2
+            });
+        }
+
+        const trailPositions = [];
+        const maxTrailLength = 25;
+
+        document.addEventListener('mousemove', (e) => {
+            trailPositions.push({ x: e.clientX, y: e.clientY });
+            if (trailPositions.length > maxTrailLength) {
+                trailPositions.shift();
+            }
+        });
+
+        function updateTrail() {
+            const positions = trailPositions;
+            const len = positions.length;
+            
+            trailParticles.forEach((particle, index) => {
+                const posIndex = Math.max(0, len - 1 - Math.floor(index * (len / numParticles)));
+                if (posIndex < positions.length) {
+                    const pos = positions[posIndex];
+                    if (pos) {
+                        particle.el.style.left = pos.x + 'px';
+                        particle.el.style.top = pos.y + 'px';
+                        particle.el.style.opacity = 1 - (index / numParticles) * 0.8;
+                        const scale = 1 - (index / numParticles) * 0.7;
+                        particle.el.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                    }
+                }
+            });
+            
+            requestAnimationFrame(updateTrail);
+        }
+        updateTrail();
+
+        // Hide cursor when leaving window
+        document.addEventListener('mouseleave', () => {
+            cursorDot.style.opacity = '0';
+            cursorRing.style.opacity = '0';
+        });
+
+
+        document.addEventListener('mouseenter', () => {
+            cursorDot.style.opacity = '1';
+            cursorRing.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
